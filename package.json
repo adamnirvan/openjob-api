@@ -1,0 +1,31 @@
+{
+  "name": "openjob-restful-api-versi-1",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "start:dev": "nodemon src/server.js",
+    "migrate:create": "node-pg-migrate create --migrations-dir src/database/migrations --migration-filename-format timestamp --envPath .env",
+    "migrate:up": "node-pg-migrate up --migrations-dir src/database/migrations --envPath .env",
+    "migrate:down": "node-pg-migrate down --migrations-dir src/database/migrations --envPath .env"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "node-pg-migrate": "^9.0.1",
+    "pg": "^8.23.1",
+    "uuid": "^14.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
