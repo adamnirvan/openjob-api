@@ -1,15 +1,20 @@
+import 'dotenv/config';
+
 import express from 'express';
+
 import serverConfig from './config/server.js';
+import { connectRedis } from './config/redis.js';
 
 import usersRoutes from './routes/users-routes.js';
 import companiesRoutes from './routes/companies-routes.js';
 import authenticationsRoutes from './routes/authentications-routes.js';
-import errorHandler from './middlewares/error-handler.js';
 import categoriesRoutes from './routes/categories-routes.js';
 import jobsRoutes from './routes/jobs-routes.js';
 import bookmarksRoutes from './routes/bookmarks-routes.js';
 import applicationsRoutes from './routes/applications-routes.js';
 import profileRoutes from './routes/profile-routes.js';
+
+import errorHandler from './middlewares/error-handler.js';
 
 const app = express();
 
@@ -26,8 +31,19 @@ app.use('/profile', profileRoutes);
 
 app.use(errorHandler);
 
-app.listen(serverConfig.port, serverConfig.host, () => {
-  console.log(
-    `Server running at http://${serverConfig.host}:${serverConfig.port}`,
-  );
-});
+const startServer = async () => {
+  try {
+    await connectRedis();
+
+    app.listen(serverConfig.port, serverConfig.host, () => {
+      console.log(
+        `Server running at http://${serverConfig.host}:${serverConfig.port}`,
+      );
+    });
+  } catch (error) {
+    console.error('[Server] Failed to start:', error);
+    process.exit(1);
+  }
+};
+
+startServer();

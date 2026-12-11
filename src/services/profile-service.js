@@ -1,8 +1,6 @@
+import { getUserById } from '../repositories/users-repository.js';
 import {
-  getUserById,
-} from '../repositories/users-repository.js';
-import {
-  getApplicationsByUserId,
+  getProfileApplicationsByUserId,
 } from '../repositories/applications-repository.js';
 import {
   getAllBookmarksByUserId,
@@ -11,9 +9,7 @@ import {
 const getProfile = async (userId) => {
   const user = await getUserById(userId);
 
-  if (!user) {
-    return null;
-  }
+  if (!user) return null;
 
   return {
     id: user.id,
@@ -24,7 +20,7 @@ const getProfile = async (userId) => {
 };
 
 const getProfileApplications = async (userId) => {
-  return getApplicationsByUserId(userId);
+  return getProfileApplicationsByUserId(userId);
 };
 
 const getProfileBookmarks = async (userId) => {

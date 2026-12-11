@@ -1,10 +1,20 @@
 import * as bookmarksRepository from '../repositories/bookmarks-repository.js';
 import * as jobsRepository from '../repositories/jobs-repository.js';
 
+import { invalidateCache } from '../utils/cache-invalidation.js';
+import cacheKeys from '../config/cache-keys.js';
+
 const createError = (message, statusCode) => {
   const error = new Error(message);
   error.statusCode = statusCode;
   return error;
+};
+
+const invalidateUserBookmarkCache = async (userId) => {
+  await invalidateCache(
+    cacheKeys.bookmarks(userId),
+    cacheKeys.profileBookmarks(userId),
+  );
 };
 
 const addBookmark = async ({ userId, jobId }) => {
@@ -24,14 +34,25 @@ const addBookmark = async ({ userId, jobId }) => {
     throw createError('Job sudah ditambahkan ke bookmark', 409);
   }
 
-  return bookmarksRepository.addBookmark({ userId, jobId });
+  const bookmark = await bookmarksRepository.addBookmark({
+    userId,
+    jobId,
+  });
+
+  await invalidateUserBookmarkCache(userId);
+
+  return bookmark;
 };
 
 const getAllBookmarksByUserId = async (userId) => {
   return bookmarksRepository.getAllBookmarksByUserId(userId);
 };
 
-const getBookmarkById = async ({ userId, jobId, bookmarkId }) => {
+const getBookmarkById = async ({
+  userId,
+  jobId,
+  bookmarkId,
+}) => {
   const bookmark = await bookmarksRepository.getBookmarkById({
     userId,
     jobId,
@@ -54,6 +75,8 @@ const deleteBookmark = async ({ userId, jobId }) => {
   if (!bookmark) {
     throw createError('Bookmark tidak ditemukan', 404);
   }
+
+  await invalidateUserBookmarkCache(userId);
 };
 
 export {

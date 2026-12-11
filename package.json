@@ -16,13 +16,17 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "amqplib": "^2.4.3",
     "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "joi": "^18.3.2",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "node-pg-migrate": "^9.0.1",
+    "nodemailer": "^10.6.6",
     "pg": "^8.23.1",
+    "redis": "^6.4.0",
     "uuid": "^14.0.3"
   },
   "devDependencies": {

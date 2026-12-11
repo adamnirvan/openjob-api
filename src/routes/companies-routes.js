@@ -10,7 +10,11 @@ import {
 
 import validate from '../middlewares/validator.js';
 import authentication from '../middlewares/authentication.js';
+
 import { companyPayloadSchema } from '../validators/companies-validator.js';
+
+import { cacheResponse } from '../middlewares/cache.js';
+import cacheKeys from '../config/cache-keys.js';
 
 const companiesRoutes = express.Router();
 
@@ -21,9 +25,19 @@ companiesRoutes.post(
   addCompanyHandler,
 );
 
-companiesRoutes.get('/', getAllCompaniesHandler);
+companiesRoutes.get(
+  '/',
+  cacheResponse(() => cacheKeys.companies()),
+  getAllCompaniesHandler,
+);
 
-companiesRoutes.get('/:id', getCompanyByIdHandler);
+companiesRoutes.get(
+  '/:id',
+  cacheResponse((request) =>
+    cacheKeys.company(request.params.id),
+  ),
+  getCompanyByIdHandler,
+);
 
 companiesRoutes.put(
   '/:id',
