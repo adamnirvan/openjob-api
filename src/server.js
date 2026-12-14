@@ -14,7 +14,6 @@ import bookmarksRoutes from './routes/bookmarks-routes.js';
 import applicationsRoutes from './routes/applications-routes.js';
 import profileRoutes from './routes/profile-routes.js';
 import documentsRoutes from './routes/documents-routes.js';
-import { startApplicationNotificationConsumer } from './services/application-notification-consumer.js';
 
 import errorHandler from './middlewares/error-handler.js';
 
@@ -37,7 +36,6 @@ app.use(errorHandler);
 const startServer = async () => {
   try {
     await connectRedis();
-    await startApplicationNotificationConsumer();
 
     app.listen(serverConfig.port, serverConfig.host, () => {
       console.log(
